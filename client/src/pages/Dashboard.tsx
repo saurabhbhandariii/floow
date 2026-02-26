@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowUpRight, ArrowDownRight, Wallet, PieChart, TrendingUp, Loader2 } from "lucide-react";
-import { AreaChart, Area, ResponsiveContainer } from "recharts";
+import { AreaChart, Area, ResponsiveContainer, LineChart } from "recharts";
 
 // Fake data for the portfolio trend line
 const mockChartData = Array.from({ length: 20 }).map((_, i) => ({
