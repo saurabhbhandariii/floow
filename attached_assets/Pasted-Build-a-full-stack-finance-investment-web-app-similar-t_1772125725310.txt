@@ -1,0 +1,221 @@
+Build a full-stack finance investment web app similar to Groww (simulation version, not real trading).
+
+Tech Stack:
+Frontend: Next.js 14 (App Router) + TypeScript + Tailwind CSS + ShadCN UI
+Backend: Node.js + Express + TypeScript
+Database: PostgreSQL with Prisma ORM
+Auth: JWT-based authentication
+Charts: Recharts
+State Management: Zustand
+Deployment ready (Dockerfile + env config)
+
+App Name: FinGrow
+
+========================================
+CORE FEATURES
+========================================
+
+1️⃣ Authentication System
+- User registration (name, email, password)
+- Password hashing using bcrypt
+- JWT login
+- Protected routes
+- Middleware for auth
+- Refresh token system
+
+2️⃣ User Dashboard
+- Display wallet balance
+- Display total invested amount
+- Display profit/loss
+- Portfolio summary chart
+
+3️⃣ Stock Market Simulation
+- Seed database with 50 mock stocks
+- Each stock has:
+  - symbol
+  - name
+  - current price
+  - price change %
+  - market cap
+  - historical price data
+
+- API to simulate price changes every 10 seconds
+
+4️⃣ Buy/Sell System
+- User can:
+  - Buy stock
+  - Sell stock
+- Deduct/add wallet balance
+- Update holdings table
+- Prevent buying if insufficient funds
+- Prevent selling more than owned
+
+5️⃣ Portfolio Page
+- List user holdings
+- Show:
+  - Avg buy price
+  - Quantity
+  - Current value
+  - Total gain/loss
+- Pie chart distribution
+
+6️⃣ Transactions Page
+- Show transaction history:
+  - Buy
+  - Sell
+  - Date
+  - Amount
+  - Stock symbol
+
+7️⃣ Wallet System
+- Add funds
+- Withdraw funds
+- Track wallet history
+
+8️⃣ Admin Panel
+- View all users
+- View all transactions
+- Modify stock prices manually
+
+========================================
+DATABASE STRUCTURE (PRISMA)
+========================================
+
+User:
+- id
+- name
+- email
+- password
+- walletBalance
+- createdAt
+
+Stock:
+- id
+- symbol
+- name
+- price
+- changePercent
+- marketCap
+
+Holding:
+- id
+- userId
+- stockId
+- quantity
+- avgBuyPrice
+
+Transaction:
+- id
+- userId
+- stockId
+- type (BUY/SELL)
+- quantity
+- price
+- totalAmount
+- createdAt
+
+WalletTransaction:
+- id
+- userId
+- type (DEPOSIT/WITHDRAW)
+- amount
+- createdAt
+
+========================================
+API ROUTES
+========================================
+
+Auth:
+POST /api/auth/register
+POST /api/auth/login
+
+Stocks:
+GET /api/stocks
+GET /api/stocks/:id
+
+Trading:
+POST /api/trade/buy
+POST /api/trade/sell
+
+Portfolio:
+GET /api/portfolio
+
+Wallet:
+POST /api/wallet/deposit
+POST /api/wallet/withdraw
+
+Admin:
+GET /api/admin/users
+GET /api/admin/transactions
+PUT /api/admin/stock/:id
+
+========================================
+FRONTEND PAGES
+========================================
+
+/login
+/register
+/dashboard
+/stocks
+/stocks/[id]
+/portfolio
+/transactions
+/wallet
+/admin
+
+========================================
+UI DESIGN
+========================================
+
+Modern fintech UI similar to Groww:
+- Clean white/green theme
+- Card-based layout
+- Smooth hover effects
+- Animated number counters
+- Responsive design
+- Sidebar navigation
+
+========================================
+SECURITY
+========================================
+
+- Rate limiting
+- Helmet middleware
+- Input validation (Zod)
+- Proper error handling
+- CORS config
+- Environment variable validation
+
+========================================
+BONUS FEATURES
+========================================
+
+- Dark mode toggle
+- Real-time price update using WebSocket
+- Loading skeletons
+- Toast notifications
+- Proper folder structure (production ready)
+- Dockerfile
+- README with setup instructions
+- Seed script for stocks
+
+========================================
+OUTPUT FORMAT
+========================================
+
+Generate:
+- Complete backend code
+- Complete frontend code
+- Prisma schema
+- Dockerfile
+- .env example
+- Seed file
+- Setup instructions
+
+Make sure everything runs after:
+
+npm install
+npx prisma migrate dev
+npm run dev
+
+App must work without errors.
